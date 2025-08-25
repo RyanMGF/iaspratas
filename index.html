@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistentes da Prata: Ferramentas de IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #181824 0%, #23243a 100%);
+            color: #e0e7ef;
+            min-height: 100vh;
+            letter-spacing: 0.01em;
+        }
+        .neon {
+            text-shadow: 0 0 6px #00ffe7aa, 0 0 18px #00ffe788;
+        }
+        .neon-border {
+            box-shadow: 0 2px 24px #00ffe722, 0 0 0 1.5px #00ffe7cc;
+            border: 1.5px solid #00ffe7cc;
+            transition: box-shadow 0.3s, border-color 0.3s;
+        }
+        .filter-btn {
+            transition: all 0.25s cubic-bezier(.4,0,.2,1);
+            background: linear-gradient(90deg, #23243a 60%, #181824 100%);
+            color: #00ffe7cc;
+            border: 1px solid #00ffe788;
+            box-shadow: 0 0 4px #00ffe744;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        .filter-btn.active {
+            background: linear-gradient(90deg, #00ffe7cc 0%, #23243a 100%);
+            color: #181824;
+            box-shadow: 0 0 16px #00ffe7cc, 0 0 32px #00ffe744;
+            transform: scale(1.07);
+            font-weight: bold;
+        }
+        .tool-card-link {
+            display: block;
+            height: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 1rem;
+        }
+        .tool-card-link:hover .tool-card {
+            box-shadow: 0 4px 32px #00ffe7aa, 0 0 0 2px #00ffe7cc;
+            border-color: #00ffe7cc;
+            transform: translateY(-6px) scale(1.03);
+        }
+        .tool-card {
+            background: linear-gradient(135deg, rgba(35,36,58,0.85) 80%, rgba(24,24,36,0.85) 100%);
+            border: 1.5px solid #23243a;
+            box-shadow: 0 2px 16px #00ffe722;
+            color: #e0e7ef;
+            backdrop-filter: blur(6px);
+            border-radius: 1rem;
+            transition: box-shadow 0.3s, border-color 0.3s;
+            padding: 1.5rem;
+        }
+        .pricing-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #23243a 60%, #181824 100%);
+            border: 1px solid #00ffe7cc;
+            color: #00ffe7cc;
+            box-shadow: 0 0 4px #00ffe744;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+        }
+        .dashboard-section {
+            background: linear-gradient(135deg, rgba(35,36,58,0.92) 80%, rgba(24,24,36,0.92) 100%);
+            border: 1.5px solid #00ffe7cc;
+            box-shadow: 0 2px 24px #00ffe744;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+        }
+        ::selection {
+            background: #00ffe7cc;
+            color: #23243a;
+        }
+        /* Rodapé estilizado */
+        footer {
+            margin-top: 3rem;
+            padding: 2rem 0 1rem 0;
+            text-align: center;
+            background: linear-gradient(90deg, #181824 80%, #23243a 100%);
+            color: #00ffe7cc;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            border-top: 1.5px solid #00ffe7cc;
+            box-shadow: 0 0 12px #00ffe744;
+        }
+        /* Scrollbar custom */
+        ::-webkit-scrollbar {
+            width: 8px;
+            background: #23243a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00ffe744;
+            border-radius: 4px;
+        }
+        /* Harmonização de espaçamentos e responsividade */
+        main {
+            padding-left: 1.5rem !important;
+            padding-right: 1.5rem !important;
+        }
+        section {
+            margin-bottom: 2.5rem;
+        }
+        #tool-grid {
+            gap: 2rem;
+        }
+        .brasao-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+        .brasao-bg {
+            background: radial-gradient(circle at 60% 40%, #23243a 80%, #181824 100%);
+            border-radius: 50%;
+            padding: 0.7rem;
+            box-shadow: 0 2px 24px #23243a88;
+            display: inline-block;
+        }
+        .brasao-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+            border-radius: 50%;
+            background: #23243a;
+        }
+        .main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 3rem;
+            letter-spacing: 0.04em;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #00ffe7 60%, #e0e7ef 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 24px #00ffe744, 0 0 2px #23243a;
+            transition: font-size 0.2s;
+        }
+        @media (max-width: 1024px) {
+            .text-6xl { font-size: 2.5rem; }
+            .text-8xl { font-size: 3.5rem; }
+            #tool-grid { grid-template-columns: 1fr 1fr !important; }
+            .dashboard-section { padding: 1.5rem; }
+        }
+        @media (max-width: 768px) {
+            .text-6xl, .text-8xl { font-size: 2rem; }
+            #tool-grid { grid-template-columns: 1fr !important; }
+            .dashboard-section { padding: 1rem; }
+            .tool-card { padding: 1rem; }
+            section { margin-bottom: 1.5rem; }
+            .main-title { font-size: 2.2rem; }
+            .brasao-img { width: 56px; height: 56px; }
+        }
+        @media (max-width: 480px) {
+            main { padding: 0.5rem !important; }
+            .text-3xl { font-size: 1.3rem; }
+            .text-2xl { font-size: 1.1rem; }
+            .tool-card { padding: 0.7rem; }
+            .dashboard-section { padding: 0.7rem; }
+            section { margin-bottom: 1rem; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center mb-16">
+            <div class="brasao-container">
+                <div class="brasao-bg">
+                    <img src="BRASAO.jpg" alt="Brasão ECIT Prata" class="brasao-img">
+                </div>
+            </div>
+            <h1 class="main-title">
+                Assistentes da Prata
+            </h1>
+        </section>
+
+        <section id="explorer">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold neon">Explorador de Ferramentas de IA</h3>
+                <p class="text-lg text-cyan-300 mt-2">Use os filtros para encontrar a ferramenta de IA perfeita para suas necessidades.</p>
+            </div>
+
+            <div id="filters" class="max-w-4xl mx-auto mb-8">
+                <div class="mb-6">
+                    <h4 class="font-semibold text-lg mb-3 text-cyan-200">Categoria Principal:</h4>
+                    <div id="category-filters" class="flex flex-wrap gap-3 justify-center">
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-3 text-cyan-200">Modelo de Preços:</h4>
+                    <div id="pricing-filters" class="flex flex-wrap gap-3 justify-center">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tool-count" class="text-center mb-6 text-cyan-400 font-medium"></div>
+
+            <section id="pricing-explanation" class="max-w-5xl mx-auto my-12 dashboard-section p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-center neon mb-6">Entendendo os Modelos de Preços</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <h4 class="font-bold text-lg text-green-400 mb-2 neon">Freemium</h4>
+                        <p class="text-sm text-cyan-200">Oferece funcionalidades básicas gratuitamente, mas cobra por recursos avançados ou maior uso. Ideal para experimentar antes de comprar.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-red-400 mb-2 neon">Pago</h4>
+                        <p class="text-sm text-cyan-200">Requer uma subscrição ou pagamento para aceder à ferramenta. Muitas vezes, inclui um período de teste gratuito para avaliação.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-blue-400 mb-2 neon">Gratuito</h4>
+                        <p class="text-sm text-cyan-200">Totalmente gratuito para usar, sem custos ocultos. As funcionalidades completas estão disponíveis para todos os utilizadores.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-yellow-400 mb-2 neon">Misto</h4>
+                        <p class="text-sm text-cyan-200">O preço varia dependendo do tipo de utilizador. Por exemplo, pode ser gratuito para professores, mas pago para alunos ou pais.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div id="tool-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </section>
+
+        <!-- Adicione antes do <footer> para mostrar as combinações inteligentes -->
+        <section id="combos" class="max-w-5xl mx-auto my-16 dashboard-section p-8 rounded-2xl">
+            <h3 class="text-2xl font-bold text-center neon mb-6">Combinações Inteligentes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="tool-card neon-border rounded-xl p-6">
+                    <h4 class="text-lg font-bold text-cyan-100 mb-2">Aula Interativa Completa</h4>
+                    <ul class="list-disc ml-5 text-cyan-200 mb-2">
+                        <li><strong>Curipod</strong> para atividades interativas</li>
+                        <li><strong>Gamma App</strong> para apresentações visuais</li>
+                        <li><strong>Fireflies.ai</strong> para gravação e resumo da aula</li>
+                    </ul>
+                    <p class="text-cyan-400">Combine essas ferramentas para criar, apresentar e registrar uma aula dinâmica e envolvente.</p>
+                </div>
+                <div class="tool-card neon-border rounded-xl p-6">
+                    <h4 class="text-lg font-bold text-cyan-100 mb-2">Quiz Gamificado</h4>
+                    <ul class="list-disc ml-5 text-cyan-200 mb-2">
+                        <li><strong>Quizizz</strong> para quizzes interativos</li>
+                        <li><strong>Gimkit</strong> para competição em tempo real</li>
+                        <li><strong>Yippity</strong> para gerar quizzes a partir de textos</li>
+                    </ul>
+                    <p class="text-cyan-400">Use essas ferramentas para criar avaliações divertidas e motivadoras para seus alunos.</p>
+                </div>
+                <div class="tool-card neon-border rounded-xl p-6">
+                    <h4 class="text-lg font-bold text-cyan-100 mb-2">Vídeo Educativo Express</h4>
+                    <ul class="list-disc ml-5 text-cyan-200 mb-2">
+                        <li><strong>Synthesia</strong> para criar vídeos com avatares</li>
+                        <li><strong>Pictory</strong> para transformar textos em vídeos curtos</li>
+                        <li><strong>Canva Magic Design</strong> para editar e finalizar o visual</li>
+                    </ul>
+                    <p class="text-cyan-400">Combine essas soluções para produzir vídeos educativos de forma rápida e profissional.</p>
+                </div>
+                <div class="tool-card neon-border rounded-xl p-6">
+                    <h4 class="text-lg font-bold text-cyan-100 mb-2">Organização e Planejamento</h4>
+                    <ul class="list-disc ml-5 text-cyan-200 mb-2">
+                        <li><strong>Notion AI</strong> para organizar ideias e projetos</li>
+                        <li><strong>Reclaim AI</strong> para otimizar sua agenda</li>
+                        <li><strong>QuillBot</strong> para melhorar textos e resumos</li>
+                    </ul>
+                    <p class="text-cyan-400">Essas ferramentas juntas ajudam você a planejar, organizar e comunicar melhor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cartas extras para planilhas de jogos e programas (não educativos, uso geral) -->
+        <section id="extras" class="max-w-5xl mx-auto mb-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="tool-card neon-border rounded-xl p-6 flex flex-col items-center">
+                <h4 class="text-lg font-bold text-cyan-100 mb-2">Planilha de Jogos Diversos</h4>
+                <p class="text-cyan-200 mb-4 text-center">
+                    Uma seleção de jogos de vários gêneros para lazer, diversão ou recomendação. Clique abaixo para acessar a planilha completa.
+                </p>
+                <a href="https://docs.google.com/spreadsheets/d/1s83qpsH5M25FFn_ce0YjbxwrWnq0U6F5WkmjJ52CRwA/edit?gid=215602635#gid=215602635" target="_blank" class="filter-btn px-6 py-2 rounded-full font-semibold mt-auto">Ver Planilha de Jogos</a>
+            </div>
+            <div class="tool-card neon-border rounded-xl p-6 flex flex-col items-center">
+                <h4 class="text-lg font-bold text-cyan-100 mb-2">Planilha de Programas Úteis</h4>
+                <p class="text-cyan-200 mb-4 text-center">
+                    Lista de programas e aplicativos gerais para facilitar o dia a dia, produtividade ou entretenimento. Clique abaixo para acessar a planilha completa.
+                </p>
+                <a href="https://docs.google.com/spreadsheets/d/1s83qpsH5M25FFn_ce0YjbxwrWnq0U6F5WkmjJ52CRwA/edit?gid=1466257734#gid=1466257734" target="_blank" class="filter-btn px-6 py-2 rounded-full font-semibold mt-auto">Ver Planilha de Programas</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const aiToolsData = [
+                { name: "Magic School AI", url: "https://www.magicschool.ai/", category: "Planeamento e Currículo", func: "Oferece mais de 60 ferramentas de IA para planeamento de aulas, criação de rubricas e redação de IEPs.", pricing: "Freemium" },
+                { name: "Education Copilot", url: "https://educationcopilot.com/", category: "Planeamento e Currículo", func: "Gera planos de aula, folhetos educativos e relatórios de alunos para os anos 4 e superiores.", pricing: "Pago" },
+                { name: "Fetchy", url: "https://www.fetchy.com/", category: "Planeamento e Currículo", func: "Assistente de IA com mais de 50 ferramentas para criar aulas, gerir comportamentos e comunicar com os pais.", pricing: "Pago" },
+                { name: "Teachy", url: "https://www.teachy.com.br/", category: "Planeamento e Currículo", func: "Cria materiais alinhados à BNCC, incluindo planos de aula, mapas mentais e atividades interativas.", pricing: "Freemium" },
+                { name: "Brisk Teaching", url: "https://www.briskteaching.com/", category: "Planeamento e Currículo", func: "Extensão para Chrome/Edge que cria conteúdo e dá feedback diretamente em páginas web e Google Docs.", pricing: "Gratuito" },
+                { name: "Twee", url: "https://www.twee.com/", category: "Planeamento e Currículo", func: "Ferramenta de IA para professores de línguas, que gera exercícios e materiais a partir de textos ou vídeos.", pricing: "Freemium" },
+                { name: "Gamma App", url: "https://gamma.app/", category: "Criação de Conteúdo", func: "Cria apresentações, documentos e websites visualmente apelativos a partir de prompts de texto.", pricing: "Freemium" },
+                { name: "Tome App", url: "https://tome.app/", category: "Criação de Conteúdo", func: "Plataforma de 'storytelling generativo' que cria narrativas completas com texto e imagens de IA.", pricing: "Freemium" },
+                { name: "SlidesAI.io", url: "https://www.slidesai.io/", category: "Criação de Conteúdo", func: "Extensão para Google Slides e PowerPoint que transforma texto em apresentações.", pricing: "Freemium" },
+                { name: "Napkin AI", url: "https://www.napkin.ai/", category: "Criação de Conteúdo", func: "Transforma texto em infográficos, diagramas e outros recursos visuais para apresentações.", pricing: "Freemium" },
+                { name: "Beautiful.ai", url: "https://www.beautiful.ai/", category: "Criação de Conteúdo", func: "Criador de apresentações que usa IA para aplicar regras de design, garantindo que os slides fiquem sempre bonitos.", pricing: "Pago" },
+                { name: "Synthesia", url: "https://www.synthesia.io/", category: "Criação de Vídeo e Imagem", func: "Cria vídeos com avatares de IA realistas a partir de texto, ideal para aulas e tutoriais.", pricing: "Pago" },
+                { name: "Pictory", url: "https://pictory.ai/", category: "Criação de Vídeo e Imagem", func: "Transforma roteiros ou textos longos em vídeos curtos e envolventes com visuais de stock.", pricing: "Freemium" },
+                { name: "RunwayML", url: "https://runwayml.com/", category: "Criação de Vídeo e Imagem", func: "Suite avançada de IA para edição de vídeo, incluindo geração de vídeo a partir de texto (Gen-2).", pricing: "Freemium" },
+                { name: "HeyGen", url: "https://www.heygen.com/", category: "Criação de Vídeo e Imagem", func: "Plataforma de vídeo com IA que permite criar vídeos com avatares e tradução com sincronia labial.", pricing: "Freemium" },
+                { name: "Midjourney", url: "https://www.midjourney.com/", category: "Criação de Vídeo e Imagem", func: "Gera imagens artísticas e de alta qualidade a partir de texto. Requer o uso do Discord.", pricing: "Pago" },
+                { name: "Adobe Firefly", url: "https://www.adobe.com/sensei/generative-ai/firefly.html", category: "Criação de Vídeo e Imagem", func: "Gerador de imagens de IA da Adobe, treinado com imagens licenciadas, seguro para uso educacional.", pricing: "Freemium" },
+                { name: "Canva Magic Design", url: "https://www.canva.com/magic-design/", category: "Criação de Vídeo e Imagem", func: "Ferramenta integrada ao Canva que gera designs, imagens e vídeos a partir de um simples prompt de texto.", pricing: "Freemium" },
+                { name: "ElevenLabs", url: "https://elevenlabs.io/", category: "Criação de Áudio", func: "Gera narrações de texto para fala com vozes de IA extremamente realistas e em vários idiomas.", pricing: "Freemium" },
+                { name: "Adobe Podcast", url: "https://podcast.adobe.com/", category: "Criação de Áudio", func: "Melhora a qualidade de gravações de voz com IA, removendo ruído de fundo e eco (Enhance Speech).", pricing: "Gratuito" },
+                { name: "Gradescope", url: "https://www.gradescope.com/", category: "Avaliação e Feedback", func: "Administra e corrige trabalhos, usando IA para agrupar respostas semelhantes e acelerar a correção.", pricing: "Freemium" },
+                { name: "Quizizz", url: "https://quizizz.com/", category: "Avaliação e Feedback", func: "Cria quizzes e aulas interativas com funcionalidades de gamificação e relatórios de dados detalhados.", pricing: "Freemium" },
+                { name: "Quizlet", url: "https://quizlet.com/", category: "Avaliação e Feedback", func: "Aplicação de flashcards com tutoria de IA (Q-Chat) para criar materiais de estudo e testes práticos.", pricing: "Freemium" },
+                { name: "Yippity", url: "https://yippity.io/", category: "Avaliação e Feedback", func: "Transforma qualquer texto, site ou vídeo do YouTube num quiz ou flashcards instantaneamente.", pricing: "Freemium" },
+                { name: "Khanmigo", url: "https://www.khanacademy.org/khanmigo", category: "Aprendizagem Adaptativa", func: "Tutor de IA da Khan Academy que guia os alunos para encontrarem as respostas, em vez de as fornecer.", pricing: "Misto" },
+                { name: "Tutor.ai", url: "https://www.tutor.ai/", category: "Aprendizagem Adaptativa", func: "Tutor pessoal de IA disponível 24/7 que responde a perguntas sobre qualquer tópico com explicações detalhadas.", pricing: "Freemium" },
+                { name: "Classcraft", url: "https://www.classcraft.com/", category: "Gamificação", func: "Transforma a sala de aula num jogo de RPG para gerir o comportamento e o envolvimento dos alunos.", pricing: "Freemium" },
+                { name: "Gimkit", url: "https://www.gimkit.com/", category: "Gamificação", func: "Jogo de aprendizagem ao vivo onde os alunos respondem a perguntas para ganhar dinheiro no jogo.", pricing: "Freemium" },
+                { name: "Curipod", url: "https://curipod.com/", category: "Interatividade e Aulas", func: "Cria aulas interativas com IA, gerando atividades como nuvens de palavras, enquetes e desenhos em tempo real.", pricing: "Freemium" },
+                { name: "Perplexity AI", url: "https://www.perplexity.ai/", category: "Pesquisa e Integridade", func: "Motor de busca conversacional que fornece respostas diretas com citações de fontes.", pricing: "Freemium" },
+                { name: "Turnitin", url: "https://www.turnitin.com/", category: "Pesquisa e Integridade", func: "Plataforma líder para verificação de similaridade e deteção de conteúdo gerado por IA.", pricing: "Pago" },
+                { name: "Elicit", url: "https://elicit.org/", category: "Pesquisa e Integridade", func: "Assistente de pesquisa que encontra artigos académicos relevantes e resume as suas principais conclusões.", pricing: "Freemium" },
+                { name: "Consensus", url: "https://consensus.app/", category: "Pesquisa e Integridade", func: "Motor de busca que extrai e resume descobertas diretamente de pesquisas científicas publicadas.", pricing: "Freemium" },
+                { name: "Otter.ai", url: "https://otter.ai/", category: "Acessibilidade", func: "Fornece transcrições em tempo real para aulas e reuniões, com resumos e identificação de oradores.", pricing: "Freemium" },
+                { name: "Goblin.tools", url: "https://goblin.tools/", category: "Acessibilidade", func: "Conjunto de ferramentas simples para ajudar em tarefas, como dividir tarefas em passos e ajustar o tom do texto.", pricing: "Gratuito" },
+                { name: "Notion AI", url: "https://www.notion.so/product/ai", category: "Brainstorming e Organização", func: "Ajuda a resumir, brainstormar e organizar notas e projetos dentro do Notion.", pricing: "Freemium" },
+                { name: "Miro AI", url: "https://miro.com/ai/", category: "Brainstorming e Organização", func: "Assistente de IA no quadro branco Miro para gerar ideias, resumir notas e criar diagramas.", pricing: "Freemium" },
+                { name: "QuillBot", url: "https://quillbot.com/", category: "Apoio à Escrita", func: "Ferramenta de parafraseamento, resumo e verificação gramatical para ajudar a melhorar a escrita.", pricing: "Freemium" },
+                { name: "Grammarly", url: "https://www.grammarly.com/", category: "Apoio à Escrita", func: "Assistente de escrita que verifica gramática, ortografia, estilo e tom em tempo real.", pricing: "Freemium" },
+                { name: "Explainpaper", url: "https://www.explainpaper.com/", category: "Apoio à Leitura", func: "Ajuda a ler artigos de pesquisa. Destaque texto confuso e obtenha uma explicação simplificada.", pricing: "Freemium" },
+                { name: "Fireflies.ai", url: "https://fireflies.ai/", category: "Produtividade", func: "Grava, transcreve e resume reuniões online, criando notas e ações automaticamente.", pricing: "Freemium" },
+                { name: "Reclaim AI", url: "https://reclaim.ai/", category: "Produtividade", func: "Calendário inteligente que otimiza a sua agenda, encontrando tempo para tarefas e hábitos.", pricing: "Freemium" }
+            ];
+
+            // Novas IAs para completar 50 (adiciona apenas se não existir pelo nome)
+            const extraAITools = [
+                { name: "ChatGPT", url: "https://chat.openai.com/", category: "Assistente Conversacional", func: "Assistente de IA para dúvidas, explicações, brainstorming e auxílio em tarefas diversas.", pricing: "Freemium" },
+                { name: "Google Bard (Gemini)", url: "https://bard.google.com/", category: "Assistente Conversacional", func: "IA conversacional do Google para pesquisa, explicações e geração de conteúdo.", pricing: "Gratuito" },
+                { name: "DALL-E", url: "https://www.openai.com/dall-e-2/", category: "Criação de Vídeo e Imagem", func: "Gera imagens a partir de descrições textuais, útil para criar recursos visuais.", pricing: "Freemium" },
+                { name: "Descript", url: "https://www.descript.com/", category: "Criação de Áudio", func: "Edição de áudio e vídeo com transcrição automática e ferramentas de IA.", pricing: "Freemium" },
+                { name: "Murf AI", url: "https://murf.ai/", category: "Criação de Áudio", func: "Gera narrações de voz realistas para vídeos, apresentações e podcasts.", pricing: "Freemium" },
+                { name: "Socratic by Google", url: "https://socratic.org/", category: "Aprendizagem Adaptativa", func: "App que ajuda alunos a resolver problemas e entender conteúdos escolares usando IA.", pricing: "Gratuito" },
+                { name: "Explain Like I'm Five (ELI5)", url: "https://www.eli5.io/", category: "Apoio à Leitura", func: "Explica conceitos complexos de forma simples e acessível.", pricing: "Gratuito" },
+                { name: "Replit Ghostwriter", url: "https://replit.com/site/ghostwriter", category: "Programação", func: "Assistente de programação com sugestões de código e explicações.", pricing: "Freemium" },
+                { name: "Caktus AI", url: "https://caktus.ai/", category: "Apoio à Escrita", func: "Gera redações, respostas e explicações para estudantes.", pricing: "Freemium" },
+                { name: "Quivr", url: "https://www.quivr.app/", category: "Brainstorming e Organização", func: "Organiza e busca informações pessoais usando IA.", pricing: "Freemium" },
+                { name: "Lumen5", url: "https://lumen5.com/", category: "Criação de Vídeo e Imagem", func: "Transforma textos e artigos em vídeos automaticamente.", pricing: "Freemium" },
+                { name: "Otio", url: "https://otio.ai/", category: "Produtividade", func: "Organizador de tarefas e agenda com IA.", pricing: "Freemium" },
+                { name: "Jasper AI", url: "https://www.jasper.ai/", category: "Apoio à Escrita", func: "Gera textos, posts, artigos e ideias criativas para marketing e educação.", pricing: "Pago" },
+                { name: "Scribe", url: "https://scribehow.com/", category: "Produtividade", func: "Gera tutoriais e guias passo a passo automaticamente.", pricing: "Freemium" },
+                { name: "Tactiq", url: "https://tactiq.io/", category: "Produtividade", func: "Transcreve reuniões do Google Meet e Zoom em tempo real.", pricing: "Freemium" },
+                { name: "Speechify", url: "https://speechify.com/", category: "Acessibilidade", func: "Transforma textos em áudio com vozes naturais.", pricing: "Freemium" },
+                { name: "You.com", url: "https://you.com/", category: "Pesquisa e Integridade", func: "Motor de busca com IA, respostas rápidas e geração de conteúdo.", pricing: "Freemium" },
+                { name: "Magic Eraser", url: "https://www.magiceraser.io/", category: "Criação de Vídeo e Imagem", func: "Remove objetos indesejados de imagens com IA.", pricing: "Freemium" },
+                { name: "ChatPDF", url: "https://www.chatpdf.com/", category: "Apoio à Leitura", func: "Permite conversar com arquivos PDF e obter resumos e respostas.", pricing: "Freemium" },
+                { name: "Monica AI", url: "https://monica.im/", category: "Assistente Pessoal", func: "Assistente pessoal de IA para produtividade e organização.", pricing: "Freemium" }
+            ];
+
+            // Remove duplicatas pelo nome (case insensitive)
+            function removeDuplicatesByName(array) {
+                const seen = new Set();
+                return array.filter(tool => {
+                    const name = tool.name.trim().toLowerCase();
+                    if (seen.has(name)) return false;
+                    seen.add(name);
+                    return true;
+                });
+            }
+
+            // Aplica a função ao array principal
+            const uniqueAiToolsData = removeDuplicatesByName(aiToolsData);
+
+            // Adiciona apenas se não existir pelo nome
+            extraAITools.forEach(tool => {
+                if (!aiToolsData.some(existing => existing.name.toLowerCase() === tool.name.toLowerCase())) {
+                    aiToolsData.push(tool);
+                }
+            });
+
+            const toolGrid = document.getElementById('tool-grid');
+            const categoryFiltersContainer = document.getElementById('category-filters');
+            const pricingFiltersContainer = document.getElementById('pricing-filters');
+            const toolCountEl = document.getElementById('tool-count');
+
+            let activeCategory = 'Todos';
+            let activePricing = 'Todos';
+
+            const categories = ['Todos', ...Array.from(new Set(uniqueAiToolsData.map(tool => tool.category)))];
+            const pricings = ['Todos', ...Array.from(new Set(uniqueAiToolsData.map(tool => tool.pricing)))];
+
+            function renderFilters(container, items, activeItem, clickHandler) {
+                container.innerHTML = '';
+                items.forEach(item => {
+                    const button = document.createElement('button');
+                    button.textContent = item;
+                    button.dataset.filter = item;
+                    button.className = `filter-btn px-4 py-2 text-sm font-medium rounded-full ${item === activeItem ? 'active' : ''}`;
+                    button.addEventListener('click', () => clickHandler(item));
+                    container.appendChild(button);
+                });
+            }
+
+            function handleCategoryClick(category) {
+                activeCategory = category;
+                renderFilters(categoryFiltersContainer, categories, activeCategory, handleCategoryClick);
+                applyFilters();
+            }
+            
+            function handlePricingClick(pricing) {
+                activePricing = pricing;
+                renderFilters(pricingFiltersContainer, pricings, activePricing, handlePricingClick);
+                applyFilters();
+            }
+
+            function renderTools(tools) {
+                toolGrid.innerHTML = '';
+                if (tools.length === 0) {
+                    toolGrid.innerHTML = `<p class="text-cyan-400 col-span-full text-center">Nenhuma ferramenta encontrada com os filtros selecionados.</p>`;
+                    return;
+                }
+                tools.forEach(tool => {
+                    const gridItem = document.createElement('div');
+                    
+                    const link = document.createElement('a');
+                    link.href = tool.url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.className = 'tool-card-link';
+
+                    const cardContent = document.createElement('div');
+                    cardContent.className = 'tool-card rounded-xl p-6 neon-border h-full flex flex-col';
+                    
+                    cardContent.innerHTML = `
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-cyan-100 pr-2">${tool.name}</h3>
+                                <span class="pricing-tag px-3 py-1 rounded-full">${tool.pricing}</span>
+                            </div>
+                            <p class="text-sm font-medium text-cyan-400 mb-3">${tool.category}</p>
+                            <p class="text-base text-cyan-200">${tool.func}</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-cyan-800 text-right">
+                             <span class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">Visitar Ferramenta →</span>
+                        </div>
+                    `;
+                    
+                    link.appendChild(cardContent);
+                    gridItem.appendChild(link);
+                    toolGrid.appendChild(gridItem);
+                });
+            }
+            
+            function updateToolCount(count, total) {
+                toolCountEl.textContent = `Mostrando ${count} de ${total} ferramentas.`;
+            }
+
+            function applyFilters() {
+                let filteredTools = uniqueAiToolsData;
+
+                if (activeCategory !== 'Todos') {
+                    filteredTools = filteredTools.filter(tool => tool.category === activeCategory);
+                }
+
+                if (activePricing !== 'Todos') {
+                    filteredTools = filteredTools.filter(tool => tool.pricing === activePricing);
+                }
+                
+                renderTools(filteredTools);
+                updateToolCount(filteredTools.length, aiToolsData.length);
+            }
+
+            function init() {
+                renderFilters(categoryFiltersContainer, categories, activeCategory, handleCategoryClick);
+                renderFilters(pricingFiltersContainer, pricings, activePricing, handlePricingClick);
+                applyFilters();
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>
